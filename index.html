@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ten un lindo dia</title>
+<style>
+    body {
+        background-color: rgb(255, 255, 255);
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+    .flor {
+        position: absolute;
+        font-size: 8vw; /* Tamaño de las flores en dispositivos móviles */
+        animation: aparecerYDesvanecer 5s linear infinite; /* Animación más lenta en dispositivos móviles */
+    }
+    .corazon {
+        position: absolute;
+        display: none;
+        font-size: 6vw; /* Tamaño de los corazones en dispositivos móviles */
+        color: red;
+        opacity: 0;
+    }
+    #mensaje {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: rgb(0, 0, 0);
+        font-size: 4vh;
+        display: none;
+        z-index: 9999; /* Asegura que el texto esté en la parte superior */
+    }
+    
+    @keyframes aparecerYDesvanecer {
+        0% {
+            opacity: 0;
+            transform: translateY(100vh); /* Empieza desde la parte inferior de la pantalla */
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(calc(-110vh - 100%)); /* Desaparece en la parte superior de la pantalla */
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="mensaje">
+    <p id="mensaje1">No se necesita un día especial para regalar flores</p>
+    <p id="mensaje2">Pero ya que estamos...</p>
+    <p id="mensaje3">Alguien como tu merece flores infinitas🌻</p>
+    <p id="gracias">Gracias por tu amistad Larysa🌼</p>
+</div>
+
+<script>
+    var contador = 0;
+
+    function crearFlores(event) {
+        var colores = ["#ff0000", "#00ff00", "#0000ff", "#ffff00"]; // Colores de las flores
+        var tipos = ["🌻", "🌼", "🌺", "💐"]; // Tipos de flores
+
+        for (var i = 0; i < 5; i++) { // Crear 10 flores con cada clic
+            var x = Math.random() * (window.innerWidth - 100); // Limitar la generación dentro de la ventana del navegador
+            var y = window.innerHeight;
+
+            var flor = document.createElement("div");
+            flor.className = "flor";
+            flor.innerHTML = tipos[Math.floor(Math.random() * tipos.length)];
+            flor.style.color = colores[Math.floor(Math.random() * colores.length)];
+            flor.style.left = x + "px";
+            flor.style.top = y + "px";
+            document.body.appendChild(flor);
+        }
+
+        contador++;
+
+        if (contador >= 10) {
+            var mensaje = document.getElementById("mensaje");
+            mensaje.style.display = "block";
+            mensaje.style.animation = "fadeIn 2s forwards";
+
+            var corazones = document.querySelectorAll(".corazon");
+            for (var j = 0; j < corazones.length; j++) {
+                corazones[j].style.display = "inline";
+            }
+
+            var teAmo = document.getElementById("te-amo");
+            teAmo.style.animation = "float 2s infinite";
+
+            var sanValentin = document.getElementById("san-valentin");
+            sanValentin.style.animation = "float 2s infinite";
+        }
+    }
+
+    document.addEventListener("click", crearFlores);
+</script>
+
+</body>
+</html>
